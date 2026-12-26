@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Cable | Free Blender add-on by Lazy 3D</title>
+<meta name="description" content="Draw cables, ropes, hoses and chains in Blender. Set the slack with your mouse wheel, connect each wire to its own socket and fit a plug at either end.">
+<link rel="icon" href="cable.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script defer src="clips.js"></script>
+<script defer src="player.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<main id="top">
+  <section class="opening" aria-labelledby="product">
+    <div class="intro">
+      <h1 id="product">Quick Cable</h1>
+      <div>
+        <p><strong>A free add-on for Blender.</strong><br>Click two points. Hold <b>Shift</b> and scroll to set the slack.</p>
+      </div>
+    </div>
+    <div class="frame lead" data-clip="hero">
+  <a class="enlarge" href="hero.gif" aria-label="Enlarge Quick Cable">
+    <img src="hero.jpg" width="1536" height="864" fetchpriority="high" alt="A graphite cable and an orange cable move between two white posts under a series of orange arches.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Quick Cable"></button>
+</div>
+    <div class="under">
+      <a href="blender.gif" data-open="blender" class="watch"><i aria-hidden="true"></i>See it in Blender</a>
+      <a href="#download" class="download">Download free <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="split dark" id="draw">
+    <div>
+      <span class="label">Drawing</span>
+      <h2>Start with <br>two clicks.</h2>
+      <p>Click <b>Import</b> and pick your first point. Aim at the other side. Hold <b>Shift</b> and scroll down to let the cable hang lower, or up to tighten it.</p>
+      <p>Click to pin the end. Keep adding points or press <b>Enter</b> to finish.</p>
+      <p>Want another pin? Choose <b>Edit Points</b>, click the cable and drag the new point into place.</p>
+    </div>
+    <div class="switcher"><div class="frame " data-clip="draw">
+  <a class="enlarge" href="draw.gif" aria-label="Enlarge Across the top">
+    <img src="draw.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A curved black cable joins two upright sockets on horizontal surfaces.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Across the top"></button>
+</div>
+<div class="choices" role="group" aria-label="Drawing examples"><a href="draw.gif" data-switch="draw" aria-pressed="true" role="button">Top</a>
+<a href="walls.gif" data-switch="walls" aria-pressed="false" role="button">Walls</a>
+<a href="point.gif" data-switch="point" aria-pressed="false" role="button">Add a pin</a>
+<a href="blender.gif" data-switch="blender" aria-pressed="false" role="button">In Blender</a></div></div>
+  </section>
+
+  <section id="styles">
+    <div class="split reverse">
+      <div>
+        <span class="label">16 styles</span>
+        <h2>One route. <br>Any style.</h2>
+        <p>Switch from cable to chain, braided rope or a corrugated hose. Your pins stay put. A material you assign stays with the cable.</p>
+      </div>
+      <div class="frame " data-clip="presets">
+  <a class="enlarge" href="presets.gif" aria-label="Enlarge Cable presets">
+    <img src="presets.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The same route changes from a cable to chain, rope, hose and specialist finishes.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Cable presets"></button>
+</div>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="frame " data-clip="corner">
+  <a class="enlarge" href="corner.gif" aria-label="Enlarge Around a corner">
+    <img src="corner.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Two cables follow an outside corner of a cargo case.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Around a corner"></button>
+</div>
+        <figcaption>Wrap around a corner.</figcaption>
+        <p>Place a pin on each face. Turn on <b>Collision</b> so the cable rests against the edge.</p>
+      </figure>
+      <figure>
+        <div class="frame " data-clip="mount">
+  <a class="enlarge" href="mount.gif" aria-label="Enlarge Move a socket">
+    <img src="mount.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A mounted socket moves and turns on a case. The connected cable follows.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Move a socket"></button>
+</div>
+        <figcaption>Move a socket.</figcaption>
+        <p>Choose your <b>Pin Collection</b> and click a socket. The end follows when you move or rotate it.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="split dark" id="bundle">
+    <div>
+      <span class="label">Bundles</span>
+      <h2>Give each wire its own slack.</h2>
+      <p>Choose how many wires run together and how far apart they sit. Loosen one by hand or shuffle the whole bundle.</p>
+      <p>With <b>Edit Wire Ends</b>, each wire can reach its own socket while the middle stays together. Turn on <b>Self Collision</b> to keep the wires apart.</p>
+    </div>
+    <div class="switcher"><div class="frame " data-clip="sockets">
+  <a class="enlarge" href="sockets.gif" aria-label="Enlarge Separate sockets">
+    <img src="sockets.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Six wires share a route and fan out into their own sockets at both ends.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Separate sockets"></button>
+</div>
+<div class="choices" role="group" aria-label="Bundle examples"><a href="sockets.gif" data-switch="sockets" aria-pressed="true" role="button">Sockets</a>
+<a href="bundle.gif" data-switch="bundle" aria-pressed="false" role="button">Count &amp; gap</a>
+<a href="slack.gif" data-switch="slack" aria-pressed="false" role="button">Slack</a></div></div>
+  </section>
+
+  <section id="pins">
+    <div class="split reverse">
+      <div>
+        <span class="label">Pin Library</span>
+        <h2>Fit both ends.</h2>
+        <p>Pick a plug for one end and a socket for the other. Click <b>Fit Start</b> or <b>Fit End</b>. Each fitting turns with the cable.</p>
+        <p>Choose <b>Place on Surface</b> and hover to see the fit. Scroll to rotate the preview. Hold <b>Shift</b> for 1° steps, then click to place.</p>
+      </div>
+      <div class="switcher"><div class="frame " data-clip="plugs">
+  <a class="enlarge" href="plugs.gif" aria-label="Enlarge Fit both ends">
+    <img src="plugs.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A studio plug and a matching socket fit to opposite ends of a cable.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Fit both ends"></button>
+</div>
+<div class="choices" role="group" aria-label="Connector examples"><a href="plugs.gif" data-switch="plugs" aria-pressed="true" role="button">Fit both ends</a>
+<a href="place.gif" data-switch="place" aria-pressed="false" role="button">Place a socket</a>
+<a href="pins.gif" data-switch="pins" aria-pressed="false" role="button">All 15 models</a></div></div>
+    </div>
+    <details class="gallery">
+      <summary>Explore all 15 plugs, sockets and mounts</summary>
+      <div class="gallery-body">
+        <div class="contact" role="group" aria-label="Choose a fitting"><button type="button" class="choice" aria-pressed="true" data-style="MIC" aria-label="Studio Plug" title="Studio Plug"><img width="384" height="384" loading="lazy" src="MIC.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="MICF" aria-label="Studio Socket" title="Studio Socket"><img width="384" height="384" loading="lazy" src="MICF.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="SENSOR" aria-label="Sensor Plug" title="Sensor Plug"><img width="384" height="384" loading="lazy" src="SENSOR.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="TRS" aria-label="Stereo Jack" title="Stereo Jack"><img width="384" height="384" loading="lazy" src="TRS.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="SOCKET" aria-label="Jack Socket" title="Jack Socket"><img width="384" height="384" loading="lazy" src="SOCKET.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="ANGLE" aria-label="Elbow Jack" title="Elbow Jack"><img width="384" height="384" loading="lazy" src="ANGLE.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="CINCH" aria-label="RCA Plug" title="RCA Plug"><img width="384" height="384" loading="lazy" src="CINCH.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="BARREL" aria-label="DC Plug" title="DC Plug"><img width="384" height="384" loading="lazy" src="BARREL.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="TYPEC" aria-label="USB-C Plug" title="USB-C Plug"><img width="384" height="384" loading="lazy" src="TYPEC.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="TWIN" aria-label="Twin Plug" title="Twin Plug"><img width="384" height="384" loading="lazy" src="TWIN.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="AIR" aria-label="Air Coupling" title="Air Coupling"><img width="384" height="384" loading="lazy" src="AIR.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="RF" aria-label="Coax Plug" title="Coax Plug"><img width="384" height="384" loading="lazy" src="RF.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="GLAND" aria-label="Cable Gland" title="Cable Gland"><img width="384" height="384" loading="lazy" src="GLAND.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="SPRING" aria-label="Spring Guard" title="Spring Guard"><img width="384" height="384" loading="lazy" src="SPRING.png" alt=""></button>
+<button type="button" class="choice" aria-pressed="false" data-style="FLANGE" aria-label="Panel Mount" title="Panel Mount"><img width="384" height="384" loading="lazy" src="FLANGE.png" alt=""></button></div>
+        <figure class="selected">
+          <img id="part" src="MIC.png" width="384" height="384" loading="lazy" alt="">
+          <figcaption aria-live="polite" id="part-name">Studio Plug</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section class="split dark" id="physical">
+    <div>
+      <span class="label">Physical Cables Pro</span>
+      <h2>Set them <br>in motion.</h2>
+      <p>Already own <b>Physical Cables Pro</b>? Add Quick Cable’s drawing tools for free with the Bridge edition.</p>
+      <p>Connect once. Press <b>Simulate Bundle</b> to give each wire its own moving curve and pins. The wires can collide as they settle.</p>
+      <a href="#bridge" class="text-link">Get the Bridge edition <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="frame " data-clip="motion">
+  <a class="enlarge" href="motion.gif" aria-label="Enlarge Physical Cables Pro">
+    <img src="motion.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Six simulated wires fall and settle between twelve fixed sockets.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Physical Cables Pro"></button>
+</div>
+  </section>
+
+  <section id="download" aria-labelledby="get">
+    <div class="intro">
+      <h2 id="get">Get Quick Cable.</h2>
+      <p>Choose one edition. Both include the 16 styles, the Pin Library and an illustrated guide.</p>
+    </div>
+    <div class="editions">
+      <article>
+        <h3>Standalone</h3>
+        <p>Draw and edit cables in Blender 4.5 or later. Works on its own.</p>
+        <div><a class="download" href="Quick-Cable-Standalone.zip" download>Download free <span aria-hidden="true">↓</span></a>
+        <a class="manual" href="Standalone-Guide.pdf">Read the guide</a></div>
+      </article>
+      <article id="bridge">
+        <h3>Physical Cables Bridge</h3>
+        <p>For Blender 5.2 or later with Physical Cables Pro. Pro is sold separately.</p>
+        <div><a class="download" href="Quick-Cable-Physical-Cables.zip" download>Download free <span aria-hidden="true">↓</span></a>
+        <a class="manual" href="Physical-Cables-Guide.pdf">Read the guide</a></div>
+      </article>
+    </div>
+    <details>
+      <summary>How to install</summary>
+      <ol>
+        <li>In Blender, go to <b>Edit → Preferences → Add-ons</b>. Open the menu at the top right and choose <b>Install from Disk</b>.</li>
+        <li>Select the ZIP and enable <b>Quick Cable</b>. In Object Mode, move the pointer over the 3D View, press <b>N</b> and open the <b>Quick Cable</b> tab.</li>
+        <li>Click the preview to pick a style. Click <b>Import</b> to draw.</li>
+      </ol>
+      <p>Using the Bridge edition? Enable your copy of Physical Cables Pro first. Open <b>Physical Cables Bridge</b> and click <b>Connect Physical Cables</b> once.</p>
+    </details>
+  </section>
+  <footer><span>Lazy 3D</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog id="viewer" aria-labelledby="clip-name">
+  <div class="viewer-inner">
+    <div class="viewer-head"><h3 id="clip-name">Quick Cable</h3>
+      <form method="dialog"><button class="exit" type="submit" aria-label="Close preview" autofocus>×</button></form>
+    </div>
+    <div class="frame expanded" id="lightbox">
+      <img alt="">
+      <button class="play" hidden type="button" aria-label="Play animation"></button>
+    </div>
+    <nav aria-label="Animation controls">
+      <button type="button" class="prev" aria-label="Previous animation">←</button>
+      <span class="position" aria-live="polite"></span>
+      <button type="button" class="next" aria-label="Next animation">→</button>
+    </nav>
+  </div>
+</dialog>
+</body>
+</html>

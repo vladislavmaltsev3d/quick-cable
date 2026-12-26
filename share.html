@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Cable | Embed a clip</title>
+<link rel="icon" href="cable.svg">
+<link rel="stylesheet" href="site.css">
+<script src="clips.js"></script>
+<style>
+main{padding:var(--g);min-height:100vh}
+h1{font-size:clamp(42px,6.6vw,78px);margin-bottom:18px}
+h1+p{max-width:65ch}
+.wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;margin:36px 0}
+iframe{width:100%;border:0;display:block;border-radius:14px;background:#1a1b1c;aspect-ratio:16/9}
+label,button{display:block;font-weight:bold}
+label+label,.actions{margin-top:22px}
+input,select,textarea{width:100%;display:block;border:1px solid #999;background:#f8f8f7;color:#151619;min-width:0;font:16px/1.35 Arial,sans-serif;padding:12px;border-radius:7px;letter-spacing:-.02em;margin-top:8px}
+input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:-2px;accent-color:#222;margin:0 6px 0 0}
+textarea{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;resize:vertical;min-height:114px}
+.actions{display:flex;align-items:center;gap:15px 26px;flex-wrap:wrap}
+p.note{font-size:.87em;margin-top:12px}
+#caption{display:block;max-width:65ch;margin-top:12px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Embed a clip.</h1>
+<p>Choose a clip and copy the iframe code to your page.</p>
+<div class="wrap">
+<div><iframe title="Quick Cable preview" id="sample"></iframe><p class="note" id="caption"></p></div>
+<div>
+<label>Clip<select id="pick"></select></label>
+<label>GitHub Pages folder<input id="address" type="url" autocomplete="off" value="https://vladislavmaltsev3d.github.io/quick-cable/" placeholder="https://vladislavmaltsev3d.github.io/quick-cable/"></label>
+<label><input id="auto" type="checkbox" checked>Play automatically</label>
+<p class="note">Leave this address unchanged to use the Quick Cable demos.</p>
+</div>
+</div>
+<label>Iframe code<textarea id="code" rows="4" readonly spellcheck="false"></textarea></label>
+<div class="actions">
+<button type="button" class="download" id="copy">Copy code</button>
+<a id="gif" download>Save GIF</a>
+<a id="still" download>Save still</a>
+<a href="index.html">Open the page</a>
+</div>
+<p role="status" id="status" class="note"></p>
+</main>
+<script>
+'use strict';
+const clips=window.quickCableClips;
+if(location.protocol==='https:') document.getElementById('address').value=new URL('./',location.href).href;
+const by=id=>document.getElementById(id);
+for(const [id,item] of Object.entries(clips))by('pick').add(new Option(item.name,id));
+by('pick').value='draw';
+function update(change){
+  const key=by('pick').value, record=clips[key], ratio=['blender','place'].includes(key)?'1440 / 940':'16 / 9';
+  const suffix='embed.html?clip='+key+(by('auto').checked?'':'&autoplay=0');
+  if(change){
+    const frame=by('sample');
+    frame.title='Quick Cable — '+record.name;
+    frame.style.aspectRatio=ratio;
+    frame.src=''+suffix;
+    by('caption').textContent=record.alt;
+    by('gif').href=''+key+'.gif';
+    by('still').href=''+key+'.jpg';
+  }
+  const supplied=by('address').value.trim();
+  try{
+    const url=new URL(supplied||by('address').placeholder);
+    if(url.protocol!=='https:'||url.password||url.username)throw Error();
+    url.search=url.hash='';
+    url.pathname=url.pathname.replace(/(index|embed)\.html$/i,'').replace(/\/?$/,'/');
+    const iframe=document.createElement('iframe');
+    iframe.src=new URL(suffix,url).href;
+    iframe.title='Quick Cable — '+record.name;
+    iframe.loading='lazy';
+    iframe.style.cssText='display:block;width:100%;aspect-ratio:'+ratio+';border:0';
+    by('code').value=iframe.outerHTML;
+    by('copy').disabled=false;
+    by('status').textContent=supplied?'':'Using the published Quick Cable page.';
+  }catch{
+    by('copy').disabled=true;
+    by('code').value='';
+    by('status').textContent='Use the full address, starting with https://';
+  }
+}
+by('pick').onchange=by('auto').onchange=()=>update(true);
+by('address').oninput=()=>update(false);
+by('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(by('code').value);
+    by('status').textContent='Iframe code copied.';
+  }catch{
+    by('code').focus();
+    by('code').select();
+    by('status').textContent='Press Command + C or Ctrl + C to copy the selected code.';
+  }
+};
+update(true);
+</script>
+</body>
+</html>
